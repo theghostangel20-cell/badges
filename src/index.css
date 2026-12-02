@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f4ef;
+  --ink: #f0ebe3;
+  --violet: #8b6ff0;
+  --ns-muted: #a8a29e;
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-foreground: var(--ink);
+  --color-violet: var(--violet);
+  --color-ns-muted: var(--ns-muted);
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 0%, rgb(103 64 237 / 18%), transparent 32rem),
+      #12100e;
+    color: #f0ebe3;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--violet);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(103 64 237 / 32%);
+    outline-offset: 3px;
+  }
+}
+
+.vapor-countdown {
+  position: relative;
+  width: 100%;
+}
+
+.vapor-countdown__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.vapor-countdown__canvas {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.vapor-countdown__digits {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3.5vw, 2.125rem);
+  font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: clamp(2.8rem, 8vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: var(--ink);
+  opacity: 0;
+}
+
+.vapor-countdown__digit,
+.vapor-countdown__labels span {
+  text-align: center;
+  min-width: 0;
+}
+
+.vapor-countdown__labels {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ns-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vapor-countdown__canvas {
+    display: none;
+  }
+
+  .vapor-countdown__digits {
+    opacity: 1;
+  }
+}
